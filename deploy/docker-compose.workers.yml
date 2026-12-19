@@ -1,0 +1,25 @@
+# Linux GPU host with Docker, NVIDIA container toolkit and host Tailscale.
+# Only bind to its private Tailscale IPv4 address. Never bind worker ports to 0.0.0.0.
+name: intactvoice-workers
+services:
+  detect:
+    build: { context: .., dockerfile: deploy/detect.Dockerfile }
+    restart: unless-stopped
+    environment:
+      DETECT_HOST: 0.0.0.0
+      DETECT_PORT: "8711"
+      DETECT_RESIDENT: "1"
+      DETECT_DEVICE: cuda
+      HF_HOME: /models/hf
+    volumes: ["models:/models", "./fetch-models.sh:/deploy/fetch-models.sh:ro"]
+    ports: ["${GPU_TAILSCALE_IP:?Set the GPU Tailscale IPv4 address}:8711:8711"]
+    deploy: { resources: { reservations: { devices: [{ driver: nvidia, count: all, capabilities: [gpu] }] } } }
+  humanize:
+    image: ghcr.io/ggml-org/llama.cpp:server-cuda
+    restart: unless-stopped
+    volumes: ["models:/models:ro"]
+    command: ["-m", "/models/gguf/humanizer-12b-Q8_0.gguf", "-c", "32768", "-np", "4", "-ngl", "99", "--host", "0.0.0.0", "--port", "8080"]
+    ports: ["${GPU_TAILSCALE_IP:?Set the GPU Tailscale IPv4 address}:8080:8080"]
+    healthcheck: { test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8080/health"], interval: 30s, timeout: 5s, start_period: 240s }
+    deploy: { resources: { reservations: { devices: [{ driver: nvidia, count: all, capabilities: [gpu] }] } } }
+volumes: { models: {} }

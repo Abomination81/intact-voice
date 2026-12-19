@@ -1,0 +1,116 @@
+@import "tailwindcss";
+
+/*
+  Design tokens. Light "Apple-clean" marketing surfaces, dark "developer" surfaces for docs.
+  Semantic data colors: human (emerald), ai (coral), mixed (amber), accent (signal blue).
+*/
+:root {
+  /* IntactVoice brand kit (intactvoice-brand-assets/colors.css) */
+  --iv-signal-blue: #2B5BFF; /* mark, primary buttons, links */
+  --iv-ink-navy: #0B1B3F;    /* text, reversed backgrounds */
+  --iv-mist: #EEF2FF;        /* panels, highlights */
+  --iv-paper: #FFFFFF;       /* page background */
+  --iv-slate: #5A6478;       /* secondary text */
+  --iv-line: #D9DEEA;        /* borders only */
+  --iv-pass-green: #0A7A50;  /* check passed */
+  --iv-flag-orange: #C2410C; /* check flagged */
+
+  /* Site tokens, derived from the kit */
+  --bg: var(--iv-paper);
+  --bg-subtle: #F5F5F7;   /* Apple-style neutral band */
+  --bg-tint: var(--iv-mist);
+  --ink: var(--iv-ink-navy);
+  --ink-2: #27324D;
+  --muted: #4A5468;
+  --caption: #6E6E73;
+  --line: #E5E5EA;
+  --line-strong: #D2D2D7;
+  --accent: var(--iv-signal-blue);
+  --accent-ink: #1C45E0;
+  --accent-soft: var(--iv-mist);
+  --human: var(--iv-pass-green);
+  --ai: var(--iv-flag-orange);
+  --mixed: #D97706;
+  --violet: #6D5BFF;
+  --night: var(--iv-ink-navy);
+  --night-2: #0F2350;
+  --night-3: #162B5C;
+  --night-line: rgba(255, 255, 255, 0.09);
+  --night-ink: #F4F6FC;
+  --night-muted: #9DA8C3;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-bg-subtle: var(--bg-subtle);
+  --color-bg-tint: var(--bg-tint);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-muted: var(--muted);
+  --color-caption: var(--caption);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-soft: var(--accent-soft);
+  --color-human: var(--human);
+  --color-ai: var(--ai);
+  --color-mixed: var(--mixed);
+  --color-violet: var(--violet);
+  --color-night: var(--night);
+  --color-night-2: var(--night-2);
+  --color-night-3: var(--night-3);
+  --color-night-line: var(--night-line);
+  --color-night-ink: var(--night-ink);
+  --color-night-muted: var(--night-muted);
+  --font-sans: var(--font-geist-sans), -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+  --font-display: var(--font-manrope, var(--font-geist-sans)), var(--font-geist-sans), -apple-system, "SF Pro Display", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, "SF Mono", Menlo, monospace;
+  --ease-apple: cubic-bezier(0.22, 1, 0.36, 1);
+  --shadow-float: 0 30px 60px -30px rgba(11,27,63,.18);
+  --shadow-card: none;
+  --animate-marquee: marquee 40s linear infinite;
+  --animate-shimmer: shimmer 2.4s linear infinite;
+  --animate-pulse-dot: pulse-dot 2s var(--ease-apple) infinite;
+}
+
+@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@keyframes shimmer { from { background-position: -200% 0; } to { background-position: 200% 0; } }
+@keyframes pulse-dot { 0%,100% { opacity: 1; transform: scale(1); } 50% { opacity: .45; transform: scale(.85); } }
+
+/* Logo hover: the wave travels through the tile */
+@keyframes iv-wave { to { stroke-dashoffset: -96; } }
+.iv-logo .iv-wave { stroke-dasharray: 96 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .iv-logo:hover .iv-wave { stroke-dasharray: 48 6; animation: iv-wave 1.4s linear infinite; }
+}
+
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+::selection { background: color-mix(in srgb, var(--accent) 22%, transparent); }
+
+@layer components {
+  .container-x { @apply mx-auto w-full max-w-[1200px] px-5 sm:px-8; }
+  .eyebrow { @apply inline-flex items-center gap-2 text-[13px] font-medium tracking-wide text-accent; }
+  .h-hero { @apply font-display text-[46px] leading-[1.0] font-extrabold tracking-[-0.045em] sm:text-[68px] lg:text-[88px]; }
+  .h-display { @apply font-display text-[34px] leading-[1.05] font-extrabold tracking-[-0.035em] sm:text-[46px] lg:text-[56px]; }
+  .h-title { @apply font-display text-[24px] leading-[1.15] font-semibold tracking-[-0.02em] sm:text-[28px]; }
+  .lede { @apply text-[18px] leading-[1.55] text-muted sm:text-[21px]; }
+  /* Retired in the 2026-10 redesign (no gradients). Kept as no-ops so stray uses render as plain ink. */
+  .text-gradient { color: var(--ink); }
+  .grid-fade { display: none; }
+  /* Secondary actions: a text link with a chevron. */
+  .link-more { @apply inline-flex items-center gap-1 font-medium text-accent transition-colors hover:text-accent-ink; }
+  .glass { @apply bg-white/72 backdrop-blur-xl backdrop-saturate-150; }
+  .hairline { box-shadow: inset 0 0 0 1px var(--line); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}

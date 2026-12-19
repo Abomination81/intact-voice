@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta name="description" content="Explore IntactVoice, an open-source text rewriting pipeline. Check phrases in your browser, inspect what changed and run the source locally.">
+  <title>IntactVoice | Open-source rewriting and text analysis</title>
+  <link rel="icon" href="./mark.svg" type="image/svg+xml">
+  <link rel="preload" href="./fonts/familjen-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./site.css">
+  <script defer src="./rules.js"></script>
+  <script defer src="./site.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="container mast">
+    <a class="brand" href="./"><img width="48" height="48" src="./mark.svg" alt="">IntactVoice</a>
+    <nav aria-label="On this page">
+      <a href="#check">Phrase checker</a>
+      <a href="#pipeline">Pipeline</a>
+      <a href="#install">Setup</a>
+    </nav>
+    <a class="key minor" href="https://github.com/Abomination81/intact-voice">
+      <svg width="20" height="20" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38l-.01-1.49c-2.23.48-2.7-1.08-2.7-1.08-.36-.92-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.8.06 1.22.83 1.22.83.72 1.22 1.87.87 2.33.66.07-.51.28-.87.51-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.22 2.2.82A7.7 7.7 0 0 1 8 3.73c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.88 3.75-3.66 3.95.29.25.54.74.54 1.5v2.31c0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+      GitHub
+    </a>
+  </header>
+  <main id="main">
+    <section class="opening">
+      <canvas id="field" aria-hidden="true"></canvas>
+      <div class="container intro">
+        <h1>Rewrite the draft.<br>Keep the facts.</h1>
+        <p class="lead">An open-source writing pipeline that checks edits against your original.</p>
+        <div class="actions">
+          <a href="#check" class="key">Try the checker</a>
+          <a href="#install" class="key minor">Run locally</a>
+        </div>
+        <figure class="sample">
+          <figcaption>Example edit</figcaption>
+          <p><del>We are pleased to announce that as of</del> <ins>Starting</ins> <mark>May 1</mark>, <del>our return window will be extended to</del> <ins>you’ll have</ins> <mark>30 days</mark> <ins>to return your order</ins>.</p>
+          <div class="legend"><span>Removed</span><span>Added</span><span>Preserved</span><button id="view" class="link" type="button" hidden>Read revision</button></div>
+        </figure>
+      </div>
+    </section>
+    <section class="block checker" id="check" aria-labelledby="check-title">
+      <div class="container columns">
+        <div>
+          <h2 id="check-title">Which words could you cut?</h2>
+          <p>Try a few English editing rules. Your text stays in this browser.</p>
+          <p>A phrase match can’t establish authorship.</p>
+        </div>
+        <div class="tool">
+          <div class="row"><label for="draft">Your draft</label><button type="button" class="link" id="restore" hidden>Reset example</button></div>
+          <textarea id="draft" spellcheck="false" autocomplete="off" maxlength="5000" rows="5">We’re introducing a seamless way to streamline bookings. You can now cancel up to 24 hours before check-in.</textarea>
+          <noscript>Enable JavaScript to check phrases or run the local preview below.</noscript>
+          <p class="summary" id="count" aria-live="polite"></p>
+          <ul id="matches"></ul>
+        </div>
+      </div>
+    </section>
+    <section class="block" id="pipeline" aria-labelledby="pipeline-title">
+      <div class="container">
+        <h2 id="pipeline-title">Inside a rewrite</h2>
+        <p class="explanation">Explore the code behind a standard rewrite.</p>
+        <ol class="pipeline">
+          <li><a href="https://github.com/Abomination81/intact-voice/blob/main/engine/src/pipeline/replan.ts">Extract facts</a><p>The writer collects claims, names and numbers.</p></li>
+          <li><a href="https://github.com/Abomination81/intact-voice/blob/main/engine/src/workers/humanize.ts">Generate options</a><p>A 12B model drafts four versions per passage.</p></li>
+          <li><a href="https://github.com/Abomination81/intact-voice/blob/main/engine/src/workers/detect.ts">Compare drafts</a><p>MELD, Vanguard and Desklib score surviving drafts.</p></li>
+          <li><a href="https://github.com/Abomination81/intact-voice/blob/main/engine/src/pipeline/rewrite.ts">Check the result</a><p>Reviewers flag factual changes and awkward prose.</p></li>
+        </ol>
+      </div>
+    </section>
+    <section class="block install" id="install" aria-labelledby="install-title">
+      <div class="container columns">
+        <div>
+          <h2 id="install-title">Run a local check</h2>
+          <p>With Node.js 24+ and Python 3, the sample runs without keys or GPUs.</p>
+          <a class="guide" href="https://github.com/Abomination81/intact-voice#quick-start">Setup guide</a>
+        </div>
+        <div class="commands">
+          <div class="row"><span>Terminal</span><button class="link" id="copy" type="button" hidden>Copy commands</button></div>
+          <pre><code id="commands">git clone https://github.com/Abomination81/intact-voice.git
+cd intact-voice
+npm ci
+npm run preview</code></pre>
+          <span class="visually-hidden" role="status" id="notice"></span>
+        </div>
+      </div>
+    </section>
+    <section class="block notes">
+      <div class="container columns">
+        <h2>Model questions</h2>
+        <div>
+          <details>
+            <summary>Where does the text go?</summary>
+            <p>Full rewrites send drafts to OpenAI and your configured workers.</p>
+          </details>
+          <details>
+            <summary>Can I use two GPUs?</summary>
+            <p>Yes. The worker pool can send separate requests to each GPU.</p>
+          </details>
+          <details>
+            <summary>What’s under MIT?</summary>
+            <p>It covers project code. Downloaded models have separate <a href="https://github.com/Abomination81/intact-voice/blob/main/deploy/MODEL-LICENSES.md">licenses</a>.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="container row">
+      <a class="brand" href="./"><img width="44" height="44" src="./mark.svg" alt="">IntactVoice</a>
+      <a href="https://github.com/Abomination81/intact-voice/blob/main/LICENSE">MIT license</a>
+      <a href="https://github.com/Abomination81/intact-voice">View source</a>
+      <a href="https://github.com/Abomination81/intact-voice/archive/refs/heads/main.zip">Download ZIP</a>
+    </div>
+  </footer>
+</body>
+</html>

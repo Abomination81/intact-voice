@@ -1,0 +1,22 @@
+{
+  "name": "intact-voice",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "contract",
+    "engine",
+    "web"
+  ],
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "test": "npm run test -w contract && npm run test -w engine",
+    "dev:web": "npm run dev -w web",
+    "dev:engine": "npm run dev -w engine",
+    "preview": "node scripts/preview.mjs",
+    "pages:rules": "node scripts/pages-rules.mjs",
+    "test:web": "node --test \"web/test/*.test.mjs\""
+  }
+}

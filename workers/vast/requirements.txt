@@ -1,0 +1,2 @@
+# Official Vast SDK inspected October 5, 2026. No ML packages needed on the CPU gateway.
+vastai==1.8.3

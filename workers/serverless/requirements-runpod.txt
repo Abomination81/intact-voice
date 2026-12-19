@@ -1,0 +1,2 @@
+# RunPod Serverless worker SDK (latest on PyPI 2026-10-05). Detector deps: workers/detect/requirements.txt.
+runpod==1.12.0

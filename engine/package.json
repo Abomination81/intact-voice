@@ -1,0 +1,19 @@
+{
+  "name": "engine",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --env-file-if-exists=../.env.development --test --test-concurrency=1 \"test/**/*.test.ts\" \"test/**/*.test.mjs\"",
+    "dev": "node --env-file-if-exists=../.env.development --env-file-if-exists=../.env.local src/api/server.ts",
+    "start": "node src/api/server.ts",
+    "cli": "node --env-file-if-exists=../.env.development --env-file-if-exists=../.env.local src/cli.ts",
+    "typecheck": "tsc -p ."
+  },
+  "dependencies": {
+    "contract": "*",
+    "zod": "^4.1.0",
+    "postgres": "^3.4.0",
+    "jose": "^6.0.0"
+  }
+}

@@ -1,0 +1,4 @@
+# Versions the detect worker was validated with (Mac, Oct 2026). torch comes from the CUDA base image on the GPU server.
+transformers==5.18.0
+huggingface_hub==1.33.0
+safetensors==0.8.0
